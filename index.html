@@ -947,23 +947,29 @@ footer{
       </div>
 
       <div class="reveal">
-        <form class="contact-form" id="contactForm">
-          <div class="form-group">
-            <label class="form-label" for="name" data-i18n="form_name">Name</label>
-            <input class="form-control" type="text" id="name" name="name" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="email" data-i18n="form_email">Email</label>
-            <input class="form-control" type="email" id="email" name="email" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="message" data-i18n="form_message">Message</label>
-            <textarea class="form-control" id="message" name="message" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%">
-            <span data-i18n="form_submit">Send Message</span> <i class="fas fa-arrow-right"></i>
-          </button>
-          <div class="form-msg" id="formMsg"></div>
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <!-- Web3Forms служебные поля -->
+            <input type="hidden" name="access_key" value="c31d6295-1a76-4daa-9014-7738a3d3205a">
+            <input type="hidden" name="subject" value="New project inquiry — Simon Portfolio">
+            <input type="hidden" name="from_name" value="Simon Portfolio">
+            <input type="hidden" name="redirect" value="./thanks.html">
+
+            <div class="form-group">
+                <label class="form-label" for="name" data-i18n="form_name">Name</label>
+                <input class="form-control" type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="email" data-i18n="form_email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" required>
+            </div>
+                <div class="form-group">
+                <label class="form-label" for="message" data-i18n="form_message">Message</label>
+                    <textarea class="form-control" id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">
+                    <span data-i18n="form_submit">Send Message</span> <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="form-msg" id="formMsg"></div>
         </form>
       </div>
     </div>
@@ -1628,27 +1634,58 @@ $$('[data-cmd]').forEach(btn => {
 /* ============================================================
    CONTACT FORM (mailto)
    ============================================================ */
+/* ============================================================
+   CONTACT FORM (Web3Forms + redirect to thanks.html)
+   ============================================================ */
 const contactForm = $('#contactForm');
 const formMsg = $('#formMsg');
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+
   const name    = $('#name').value.trim();
   const email   = $('#email').value.trim();
   const message = $('#message').value.trim();
 
   if (!name || !email || !message) return;
 
-  const subject = encodeURIComponent(`New project inquiry from ${name}`);
-  const body = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\n\n${message}`
-  );
-  window.location.href = `mailto:simonchiksssss@gmail.com?subject=${subject}&body=${body}`;
-  formMsg.textContent = t('form_opening');
-  setTimeout(() => {
-    formMsg.textContent = '';
-    contactForm.reset();
-  }, 2500);
+  const btn = contactForm.querySelector('button[type="submit"]');
+  const originalHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+  btn.style.cursor = 'wait';
+  formMsg.textContent = t('form_sending');
+
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(contactForm)
+    });
+
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok && data.success) {
+      // Success — redirect to thanks page
+      formMsg.textContent = t('form_sent');
+      window.location.href = './thanks.html';
+      return;
+    }
+
+    // Server responded but with error
+    formMsg.textContent = t('form_error');
+    btn.disabled = false;
+    btn.style.opacity = '';
+    btn.style.cursor = '';
+    btn.innerHTML = originalHTML;
+  } catch (err) {
+    // Network failure
+    formMsg.textContent = t('form_error');
+    btn.disabled = false;
+    btn.style.opacity = '';
+    btn.style.cursor = '';
+    btn.innerHTML = originalHTML;
+  }
 });
 
 /* ============================================================
