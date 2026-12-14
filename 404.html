@@ -1,112 +1,424 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Page Not Found | Simon</title>
-    <link rel="icon" type="image/jpeg" href="./mak.jpg" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background: #0a0a0a;
-            color: #f5f5f5;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            overflow: hidden;
-        }
-        .bg {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(123, 97, 255, 0.15) 0%, #0a0a0a 65%);
-            z-index: -1;
-        }
-        .container {
-            text-align: center;
-            max-width: 620px;
-            animation: fadeUp 0.8s ease;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .code {
-            font-family: 'Syne', sans-serif;
-            font-size: 140px;
-            font-weight: 800;
-            line-height: 1;
-            background: linear-gradient(90deg, #7b61ff, #9d8aff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: glitch 4s ease-in-out infinite;
-            margin-bottom: 20px;
-        }
-        @keyframes glitch {
-            0%, 90%, 100% { transform: translate(0, 0); }
-            92% { transform: translate(-2px, 1px); }
-            94% { transform: translate(2px, -1px); }
-            96% { transform: translate(-1px, -2px); }
-            98% { transform: translate(1px, 2px); }
-        }
-        h1 { font-family: 'Syne', sans-serif; font-size: 32px; margin-bottom: 16px; }
-        p { color: #b3b3b3; font-size: 17px; margin-bottom: 40px; line-height: 1.6; }
-        .actions { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 15px 30px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 16px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-        .btn-primary {
-            background: #7b61ff;
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(123, 97, 255, 0.3);
-        }
-        .btn-primary:hover {
-            background: #9d8aff;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(123, 97, 255, 0.4);
-        }
-        .btn-outline {
-            background: transparent;
-            color: #7b61ff;
-            border-color: #7b61ff;
-        }
-        .btn-outline:hover {
-            background: #7b61ff;
-            color: #fff;
-            transform: translateY(-3px);
-        }
-        @media (max-width: 576px) {
-            .code { font-size: 100px; }
-            h1 { font-size: 24px; }
-            p { font-size: 15px; }
-            .actions { flex-direction: column; }
-            .btn { width: 100%; justify-content: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found | Simon</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Unbounded:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;
+  --bg-2:#0E0E0E;
+  --fg:#f5f5f5;
+  --muted:#8a8a8a;
+  --muted-2:#3f3f3f;
+  --line:#222222;
+  --line-2:rgba(255,255,255,0.07);
+  --danger:#ff5c5c;
+  --ease:cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display:'Syne', 'Unbounded', sans-serif;
+  --font-mono:'Space Mono', 'JetBrains Mono', monospace;
+}
+html[data-theme="light"]{
+  --bg:#f2f2f2;
+  --bg-2:#ffffff;
+  --fg:#0a0a0a;
+  --muted:#6b6b6b;
+  --muted-2:#c4c4c4;
+  --line:#d4d4d4;
+  --line-2:rgba(0,0,0,0.06);
+  --danger:#c22c2c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{
+  font-family:var(--font-mono);
+  background:var(--bg);
+  color:var(--fg);
+  font-size:14px;
+  line-height:1.6;
+  letter-spacing:0.01em;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition:background-color .35s var(--ease), color .35s var(--ease);
+  overflow:hidden;
+}
+::selection{background:var(--fg);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+/* HEADER */
+.top-bar{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:24px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;
+  border-bottom:1px solid var(--line-2);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.logo{
+  font-family:var(--font-mono);
+  font-size:13px;font-weight:700;
+  letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--fg);
+}
+.top-right{display:flex;align-items:center;gap:12px}
+.lang-switch{
+  display:flex;border:1px solid var(--line);
+  border-radius:2px;overflow:hidden;
+}
+.lang-btn{
+  position:relative;
+  width:34px;height:30px;background:transparent;border:none;
+  color:var(--muted);font-family:var(--font-mono);
+  font-size:9px;font-weight:700;letter-spacing:0.1em;
+  transition:color .25s var(--ease);
+}
+.lang-btn:hover:not(.active){color:var(--fg)}
+.lang-btn.active{color:var(--fg)}
+.lang-btn::after{
+  content:'';
+  position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%) scaleX(0);
+  width:14px;height:1px;background:var(--fg);
+  transition:transform .3s var(--ease);
+}
+.lang-btn.active::after{transform:translateX(-50%) scaleX(1)}
+
+.icon-btn{
+  width:34px;height:32px;
+  background:transparent;border:1px solid var(--line);
+  border-radius:2px;color:var(--fg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.icon-btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+/* MAIN */
+main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:120px 48px 60px;
+  position:relative;
+}
+main::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.035), transparent 60%);
+  pointer-events:none;
+}
+html[data-theme="light"] main::before{
+  background:radial-gradient(circle at 50% 50%, rgba(0,0,0,0.025), transparent 60%);
+}
+
+.wrap{
+  position:relative;z-index:1;
+  width:100%;max-width:900px;
+  display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+  animation:fadeUp .9s var(--ease) both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.label{
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--muted);
+  display:inline-flex;align-items:center;gap:12px;
+  margin-bottom:32px;
+}
+.label::before{
+  content:'';width:32px;height:1px;background:var(--muted);
+}
+
+.code{
+  font-family:var(--font-display);
+  font-size:clamp(140px, 28vw, 280px);
+  font-weight:800;
+  line-height:0.85;
+  letter-spacing:-0.06em;
+  margin-bottom:32px;
+  display:flex;
+  justify-content:center;
+  gap:0.02em;
+}
+.code span{
+  display:inline-block;
+  animation:keyPress 4s ease-in-out infinite;
+}
+.code span:nth-child(1){animation-delay:0s}
+.code span:nth-child(2){animation-delay:.15s}
+.code span:nth-child(3){animation-delay:.3s}
+@keyframes keyPress{
+  0%,75%,100%{color:var(--fg);transform:translateY(0)}
+  82%{color:var(--muted);transform:translateY(4px)}
+  90%{color:var(--fg);transform:translateY(0)}
+}
+
+.divider{
+  width:60px;height:1px;
+  background:var(--line);
+  margin:0 0 40px;
+}
+
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(24px, 3vw, 38px);
+  font-weight:400;
+  letter-spacing:-0.03em;
+  line-height:1.15;
+  margin-bottom:20px;
+}
+p{
+  font-family:var(--font-mono);
+  font-size:13px;
+  line-height:1.8;
+  color:var(--muted);
+  max-width:480px;
+  margin:0 auto 44px;
+}
+p .hl{color:var(--fg);font-weight:700}
+
+/* TERMINAL-STYLE HINT */
+.hint{
+  width:100%;max-width:520px;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:16px 20px;
+  margin-bottom:44px;
+  text-align:left;
+  font-family:var(--font-mono);
+  font-size:11px;
+  line-height:1.75;
+  color:var(--muted);
+}
+.hint-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:12px;margin-bottom:12px;
+  border-bottom:1px solid var(--line);
+  font-size:9px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted-2);
+}
+.hint-line{white-space:pre-wrap;word-break:break-word}
+.hint-line.err{color:var(--danger)}
+.hint-line .hl{color:var(--fg);font-weight:700}
+.hint-cursor{
+  display:inline-block;width:6px;height:11px;
+  background:var(--fg);margin-left:2px;
+  vertical-align:middle;
+  animation:blink 1.05s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* ACTIONS */
+.actions{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;
+  font-family:var(--font-mono);
+  font-size:11px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  border-radius:2px;border:1px solid var(--fg);
+  background:transparent;color:var(--fg);
+  transition:background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.btn-primary{background:var(--fg);color:var(--bg)}
+.btn-primary:hover{background:transparent;color:var(--fg)}
+.btn-outline:hover{background:var(--fg);color:var(--bg)}
+.btn i{font-size:10px}
+
+/* FOOTER */
+footer{
+  padding:24px 48px;
+  border-top:1px solid var(--line-2);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+@media (max-width: 720px){
+  .top-bar{padding:16px 20px}
+  main{padding:100px 20px 40px}
+  footer{padding:16px 20px;font-size:9px;justify-content:center;text-align:center}
+  .code{gap:0}
+  .label{font-size:9px;letter-spacing:0.28em}
+  .label::before{width:24px}
+  .hint{font-size:10px;padding:14px 16px}
+  .actions{width:100%}
+  .btn{width:100%}
+  .lang-switch{display:none}
+}
+</style>
 </head>
 <body>
-    <div class="bg"></div>
-    <div class="container">
-        <div class="code">404</div>
-        <h1>Page Not Found</h1>
-        <p>Looks like this page took a wrong turn.<br>Don't worry — it happens to the best of us.</p>
-        <div class="actions">
-            <a href="./index.html" class="btn btn-primary"><i class="fas fa-home"></i> Back to Home</a>
-            <a href="./index.html#portfolio" class="btn btn-outline"><i class="fas fa-briefcase"></i> See Portfolio</a>
-        </div>
+
+<header class="top-bar">
+  <a href="./index.html" class="logo">Simon</a>
+  <div class="top-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="ua">UA</button>
     </div>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="label" data-i18n="label">Error / Not Found</span>
+    <div class="code"><span>4</span><span>0</span><span>4</span></div>
+    <div class="divider"></div>
+    <h1 data-i18n="title">Page not found</h1>
+    <p data-i18n="desc">Looks like this page took a wrong turn. Don't worry — it happens to the best of us.</p>
+
+    <div class="hint">
+      <div class="hint-header">
+        <span>simon@portfolio:~</span>
+        <span>404</span>
+      </div>
+      <div class="hint-line err" data-i18n="hint_err">ERROR 404: Template websites not found.</div>
+      <div class="hint-line" data-i18n="hint_msg">Only custom digital experiences exist here.</div>
+      <div class="hint-line" style="margin-top:8px">$ <span data-i18n="hint_cmd">try again from the homepage</span><span class="hint-cursor"></span></div>
+    </div>
+
+    <div class="actions">
+      <a href="./index.html" class="btn btn-primary">
+        <i class="fas fa-arrow-left"></i> <span data-i18n="btn_home">Back to Home</span>
+      </a>
+      <a href="./index.html#portfolio" class="btn btn-outline">
+        <span data-i18n="btn_portfolio">View Portfolio</span> <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Simon</span>
+  <span data-i18n="footer_credit">Designed &amp; built by Simon</span>
+</footer>
+
+<script>
+/* ============================================================
+   TRANSLATIONS
+   ============================================================ */
+const translations = {
+  en: {
+    label: 'Error / Not Found',
+    title: 'Page not found',
+    desc: "Looks like this page took a wrong turn. Don't worry — it happens to the best of us.",
+    hint_err: 'ERROR 404: Template websites not found.',
+    hint_msg: 'Only custom digital experiences exist here.',
+    hint_cmd: 'try again from the homepage',
+    btn_home: 'Back to Home',
+    btn_portfolio: 'View Portfolio',
+    footer_credit: 'Designed & built by Simon'
+  },
+  ru: {
+    label: 'Ошибка / Не найдено',
+    title: 'Страница не найдена',
+    desc: 'Похоже, эта страница свернула не туда. Не переживайте — это случается с лучшими.',
+    hint_err: 'ОШИБКА 404: Шаблонные сайты не найдены.',
+    hint_msg: 'Здесь существуют только кастомные цифровые продукты.',
+    hint_cmd: 'попробуйте снова с главной',
+    btn_home: 'На главную',
+    btn_portfolio: 'Смотреть портфолио',
+    footer_credit: 'Дизайн и разработка — Саймон'
+  },
+  ua: {
+    label: 'Помилка / Не знайдено',
+    title: 'Сторінку не знайдено',
+    desc: 'Схоже, ця сторінка звернула не туди. Не хвилюйтеся — це трапляється з найкращими.',
+    hint_err: 'ПОМИЛКА 404: Шаблонні сайти не знайдено.',
+    hint_msg: 'Тут існують лише кастомні цифрові продукти.',
+    hint_cmd: 'спробуйте знову з головної',
+    btn_home: 'На головну',
+    btn_portfolio: 'Дивитись портфоліо',
+    footer_credit: 'Дизайн і розробка — Саймон'
+  }
+};
+
+const html = document.documentElement;
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+
+/* ============================================================
+   THEME (sync with main site)
+   ============================================================ */
+const themeToggle = $('#themeToggle');
+function setTheme(theme){
+  html.setAttribute('data-theme', theme);
+  const icon = themeToggle.querySelector('i');
+  icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('theme', theme); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('theme');
+  if (saved) setTheme(saved);
+} catch(e) {}
+themeToggle.addEventListener('click', () => {
+  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ============================================================
+   LANGUAGE (sync with main site)
+   ============================================================ */
+let currentLang = 'en';
+
+function applyLang(lang){
+  if (!translations[lang]) lang = 'en';
+  currentLang = lang;
+  const dict = translations[lang];
+
+  $$('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  $$('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  html.lang = lang === 'ua' ? 'uk' : lang;
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+}
+
+$$('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+let initialLang = 'en';
+try {
+  const saved = localStorage.getItem('lang');
+  if (saved && translations[saved]) initialLang = saved;
+} catch(e) {}
+applyLang(initialLang);
+
+/* ============================================================
+   YEAR
+   ============================================================ */
+$('#year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
