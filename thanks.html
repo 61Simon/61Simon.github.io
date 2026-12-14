@@ -1,214 +1,427 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thank You | Simon</title>
-    <link rel="icon" type="image/jpeg" href="./mak.jpg" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background: #0a0a0a;
-            color: #f5f5f5;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            overflow: hidden;
-        }
-        .bg {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(123, 97, 255, 0.18) 0%, #0a0a0a 65%);
-            z-index: -1;
-            animation: bgPulse 8s ease-in-out infinite;
-        }
-        @keyframes bgPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        .container {
-            text-align: center;
-            max-width: 640px;
-            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .check-circle {
-            width: 110px;
-            height: 110px;
-            margin: 0 auto 30px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #7b61ff, #9d8aff);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 52px;
-            box-shadow: 0 20px 50px rgba(123, 97, 255, 0.4);
-            animation: checkPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-        }
-        @keyframes checkPop {
-            0% { transform: scale(0); opacity: 0; }
-            60% { transform: scale(1.1); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .check-circle i {
-            animation: checkDraw 0.6s ease 0.5s both;
-        }
-        @keyframes checkDraw {
-            from { transform: scale(0.3); }
-            to { transform: scale(1); }
-        }
-        h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: 42px;
-            margin-bottom: 18px;
-            background: linear-gradient(90deg, #7b61ff, #9d8aff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .subtitle {
-            font-size: 18px;
-            color: #b3b3b3;
-            line-height: 1.7;
-            margin-bottom: 40px;
-        }
-        .subtitle strong { color: #9d8aff; }
-        .steps {
-            background: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 35px;
-            text-align: left;
-        }
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .step:last-child { border-bottom: none; padding-bottom: 0; }
-        .step:first-child { padding-top: 0; }
-        .step-num {
-            flex-shrink: 0;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: rgba(123, 97, 255, 0.15);
-            color: #9d8aff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 13px;
-        }
-        .step-text h4 {
-            font-size: 15px;
-            margin-bottom: 4px;
-            font-family: 'Syne', sans-serif;
-        }
-        .step-text p {
-            font-size: 13px;
-            color: #b3b3b3;
-            line-height: 1.6;
-        }
-        .actions {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 15px 30px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 15px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-        .btn-primary {
-            background: #7b61ff;
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(123, 97, 255, 0.3);
-        }
-        .btn-primary:hover {
-            background: #9d8aff;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(123, 97, 255, 0.4);
-        }
-        .btn-outline {
-            background: transparent;
-            color: #7b61ff;
-            border-color: #7b61ff;
-        }
-        .btn-outline:hover {
-            background: #7b61ff;
-            color: #fff;
-            transform: translateY(-3px);
-        }
-        @media (max-width: 576px) {
-            h1 { font-size: 30px; }
-            .subtitle { font-size: 15px; }
-            .check-circle { width: 90px; height: 90px; font-size: 42px; }
-            .steps { padding: 22px; }
-            .actions { flex-direction: column; }
-            .btn { width: 100%; justify-content: center; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Sent — Thank you | Simon</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Unbounded:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap&subset=cyrillic,cyrillic-ext,latin,latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bg:#080808;
+  --bg-2:#0E0E0E;
+  --fg:#f5f5f5;
+  --muted:#8a8a8a;
+  --muted-2:#3f3f3f;
+  --line:#222222;
+  --line-2:rgba(255,255,255,0.07);
+  --ease:cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display:'Syne', 'Unbounded', sans-serif;
+  --font-mono:'Space Mono', 'JetBrains Mono', monospace;
+}
+html[data-theme="light"]{
+  --bg:#f2f2f2;
+  --bg-2:#ffffff;
+  --fg:#0a0a0a;
+  --muted:#6b6b6b;
+  --muted-2:#c4c4c4;
+  --line:#d4d4d4;
+  --line-2:rgba(0,0,0,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{
+  font-family:var(--font-mono);
+  background:var(--bg);
+  color:var(--fg);
+  font-size:14px;
+  line-height:1.6;
+  letter-spacing:0.01em;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  transition:background-color .35s var(--ease), color .35s var(--ease);
+  overflow:hidden;
+}
+::selection{background:var(--fg);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+/* HEADER */
+.top-bar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:24px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  border-bottom:1px solid var(--line-2);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.logo{
+  font-family:var(--font-mono);
+  font-size:13px;font-weight:700;
+  letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--fg);
+}
+.top-right{display:flex;align-items:center;gap:12px}
+.lang-switch{
+  display:flex;border:1px solid var(--line);
+  border-radius:2px;overflow:hidden;
+}
+.lang-btn{
+  position:relative;
+  width:34px;height:30px;background:transparent;border:none;
+  color:var(--muted);font-family:var(--font-mono);
+  font-size:9px;font-weight:700;letter-spacing:0.1em;
+  transition:color .25s var(--ease);
+}
+.lang-btn:hover:not(.active){color:var(--fg)}
+.lang-btn.active{color:var(--fg)}
+.lang-btn::after{
+  content:'';
+  position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%) scaleX(0);
+  width:14px;height:1px;background:var(--fg);
+  transition:transform .3s var(--ease);
+}
+.lang-btn.active::after{transform:translateX(-50%) scaleX(1)}
+
+.icon-btn{
+  width:34px;height:32px;
+  background:transparent;border:1px solid var(--line);
+  border-radius:2px;color:var(--fg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.icon-btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+/* MAIN */
+main{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:120px 48px 60px;
+  position:relative;
+}
+main::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.035), transparent 60%);
+  pointer-events:none;
+}
+html[data-theme="light"] main::before{
+  background:radial-gradient(circle at 50% 50%, rgba(0,0,0,0.025), transparent 60%);
+}
+
+.wrap{
+  position:relative;z-index:1;
+  width:100%;max-width:900px;
+  display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+  animation:fadeUp .9s var(--ease) both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.label{
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:0.35em;text-transform:uppercase;
+  color:var(--muted);
+  display:inline-flex;align-items:center;gap:12px;
+  margin-bottom:32px;
+}
+.label::before{content:'';width:32px;height:1px;background:var(--muted)}
+
+/* CHECK MARK */
+.check{
+  width:88px;height:88px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+  color:var(--fg);
+  margin-bottom:36px;
+  position:relative;
+  animation:checkPop .7s var(--ease) .2s both;
+}
+.check::after{
+  content:'';
+  position:absolute;inset:-1px;
+  border-radius:50%;
+  border:1px solid var(--fg);
+  opacity:0;
+  animation:ring 2.5s ease-out infinite;
+}
+@keyframes checkPop{
+  from{opacity:0;transform:scale(.7)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes ring{
+  0%{transform:scale(1);opacity:.5}
+  100%{transform:scale(1.6);opacity:0}
+}
+
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(32px, 4.5vw, 56px);
+  font-weight:400;
+  letter-spacing:-0.04em;
+  line-height:1.05;
+  margin-bottom:24px;
+}
+h1 strong{font-weight:800}
+p.lede{
+  font-family:var(--font-mono);
+  font-size:13px;
+  line-height:1.8;
+  color:var(--muted);
+  max-width:480px;
+  margin:0 auto 44px;
+}
+p.lede .hl{color:var(--fg);font-weight:700}
+
+.divider{
+  width:60px;height:1px;
+  background:var(--line);
+  margin:0 0 36px;
+}
+
+/* TERMINAL-STYLE CONFIRMATION */
+.hint{
+  width:100%;max-width:520px;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:16px 20px;
+  margin-bottom:44px;
+  text-align:left;
+  font-family:var(--font-mono);
+  font-size:11px;
+  line-height:1.75;
+  color:var(--muted);
+}
+.hint-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:12px;margin-bottom:12px;
+  border-bottom:1px solid var(--line);
+  font-size:9px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted-2);
+}
+.hint-line{white-space:pre-wrap;word-break:break-word}
+.hint-line .hl{color:var(--fg);font-weight:700}
+.hint-cursor{
+  display:inline-block;width:6px;height:11px;
+  background:var(--fg);margin-left:2px;
+  vertical-align:middle;
+  animation:blink 1.05s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* ACTIONS */
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;
+  font-family:var(--font-mono);
+  font-size:11px;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  border-radius:2px;border:1px solid var(--fg);
+  background:transparent;color:var(--fg);
+  transition:background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.btn-primary{background:var(--fg);color:var(--bg)}
+.btn-primary:hover{background:transparent;color:var(--fg)}
+.btn-outline:hover{background:var(--fg);color:var(--bg)}
+.btn i{font-size:10px}
+
+/* FOOTER */
+footer{
+  padding:24px 48px;
+  border-top:1px solid var(--line-2);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);
+}
+
+@media (max-width: 720px){
+  .top-bar{padding:16px 20px}
+  main{padding:100px 20px 40px}
+  footer{padding:16px 20px;font-size:9px;justify-content:center;text-align:center}
+  .label{font-size:9px;letter-spacing:0.28em}
+  .label::before{width:24px}
+  .hint{font-size:10px;padding:14px 16px}
+  .actions{width:100%}
+  .btn{width:100%}
+  .lang-switch{display:none}
+  .check{width:72px;height:72px;font-size:24px}
+}
+</style>
 </head>
 <body>
-    <div class="bg"></div>
-    <div class="container">
-        <div class="check-circle">
-            <i class="fas fa-check"></i>
-        </div>
-        <h1>Brief Received!</h1>
-        <p class="subtitle">
-            Thanks for reaching out — I've got your message and I'm already reading it.
-            <br>I'll reply to you <strong>within 24 hours</strong>.
-        </p>
 
-        <div class="steps">
-            <div class="step">
-                <div class="step-num">1</div>
-                <div class="step-text">
-                    <h4>I review your brief</h4>
-                    <p>I go through every detail of your project to understand exactly what you need.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <div class="step-text">
-                    <h4>I reply within 24 hours</h4>
-                    <p>You'll get an email from me with a few clarifying questions or a project quote.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <div class="step-text">
-                    <h4>We start building</h4>
-                    <p>Once everything is agreed, I begin working on your website right away.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="actions">
-            <a href="./index.html" class="btn btn-primary"><i class="fas fa-home"></i> Back to Home</a>
-            <a href="https://t.me/simonsssbio" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-telegram"></i> Message me on Telegram</a>
-        </div>
+<header class="top-bar">
+  <a href="./index.html" class="logo">Simon</a>
+  <div class="top-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="ua">UA</button>
     </div>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun"></i></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="label" data-i18n="label">Message Sent</span>
+
+    <div class="check">
+      <i class="fas fa-check"></i>
+    </div>
+
+    <h1>
+      <span data-i18n="title_1">Thank you</span><br>
+      <strong data-i18n="title_2">for reaching out.</strong>
+    </h1>
+
+    <div class="divider"></div>
+
+    <p class="lede" data-i18n="desc">
+      Your message has been sent. I'll get back to you within 24 hours — usually sooner.
+      Meanwhile, feel free to explore my portfolio or reach out directly on Telegram.
+    </p>
+
+    <div class="hint">
+      <div class="hint-header">
+        <span>simon@portfolio:~</span>
+        <span>200 OK</span>
+      </div>
+      <div class="hint-line"><span class="hl">› message delivered successfully</span></div>
+      <div class="hint-line" data-i18n="hint_msg">› response time: within 24 hours</div>
+      <div class="hint-line" data-i18n="hint_msg2">› status: awaiting reply</div>
+      <div class="hint-line" style="margin-top:8px">$ <span class="hint-cursor"></span></div>
+    </div>
+
+    <div class="actions">
+      <a href="./index.html" class="btn btn-primary">
+        <i class="fas fa-arrow-left"></i> <span data-i18n="btn_home">Back to Home</span>
+      </a>
+      <a href="https://t.me/simonsssbio" target="_blank" rel="noopener" class="btn btn-outline">
+        <i class="fab fa-telegram"></i> <span data-i18n="btn_telegram">Message on Telegram</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© <span id="year"></span> Simon</span>
+  <span data-i18n="footer_credit">Designed &amp; built by Simon</span>
+</footer>
+
+<script>
+/* ============================================================
+   TRANSLATIONS
+   ============================================================ */
+const translations = {
+  en: {
+    label: 'Message Sent',
+    title_1: 'Thank you',
+    title_2: 'for reaching out.',
+    desc: "Your message has been sent. I'll get back to you within 24 hours — usually sooner. Meanwhile, feel free to explore my portfolio or reach out directly on Telegram.",
+    hint_msg: '› response time: within 24 hours',
+    hint_msg2: '› status: awaiting reply',
+    btn_home: 'Back to Home',
+    btn_telegram: 'Message on Telegram',
+    footer_credit: 'Designed & built by Simon'
+  },
+  ru: {
+    label: 'Сообщение отправлено',
+    title_1: 'Спасибо,',
+    title_2: 'что написали.',
+    desc: 'Ваше сообщение отправлено. Отвечу в течение 24 часов — обычно раньше. А пока можете посмотреть портфолио или написать напрямую в Telegram.',
+    hint_msg: '› время ответа: до 24 часов',
+    hint_msg2: '› статус: ожидает ответа',
+    btn_home: 'На главную',
+    btn_telegram: 'Написать в Telegram',
+    footer_credit: 'Дизайн и разработка — Саймон'
+  },
+  ua: {
+    label: 'Повідомлення надіслано',
+    title_1: 'Дякую,',
+    title_2: 'що написали.',
+    desc: 'Ваше повідомлення надіслано. Відповім протягом 24 годин — зазвичай раніше. А поки можете переглянути портфоліо або написати напряму в Telegram.',
+    hint_msg: '› час відповіді: до 24 годин',
+    hint_msg2: '› статус: очікує відповіді',
+    btn_home: 'На головну',
+    btn_telegram: 'Написати в Telegram',
+    footer_credit: 'Дизайн і розробка — Саймон'
+  }
+};
+
+const html = document.documentElement;
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+
+/* ============================================================
+   THEME (sync with main site)
+   ============================================================ */
+const themeToggle = $('#themeToggle');
+function setTheme(theme){
+  html.setAttribute('data-theme', theme);
+  const icon = themeToggle.querySelector('i');
+  icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+  try { localStorage.setItem('theme', theme); } catch(e) {}
+}
+try {
+  const saved = localStorage.getItem('theme');
+  if (saved) setTheme(saved);
+} catch(e) {}
+themeToggle.addEventListener('click', () => {
+  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ============================================================
+   LANGUAGE (sync with main site)
+   ============================================================ */
+function applyLang(lang){
+  if (!translations[lang]) lang = 'en';
+  const dict = translations[lang];
+
+  $$('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  $$('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  html.lang = lang === 'ua' ? 'uk' : lang;
+  try { localStorage.setItem('lang', lang); } catch(e) {}
+}
+
+$$('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+let initialLang = 'en';
+try {
+  const saved = localStorage.getItem('lang');
+  if (saved && translations[saved]) initialLang = saved;
+} catch(e) {}
+applyLang(initialLang);
+
+/* ============================================================
+   YEAR
+   ============================================================ */
+$('#year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
